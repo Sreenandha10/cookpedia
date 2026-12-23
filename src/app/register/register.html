@@ -1,0 +1,82 @@
+
+<section class="container min-vh-100 d-flex align-items-center justify-content-center">
+    <div class="row align-items-center w-100">
+
+        <div class="col-lg-6 col-md-6">
+
+            <div class="card p-4 shadow-sm"
+                style="min-height: 315px;">
+
+                <h4 class="text-center fw-bold mb-4">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Cookpedia
+                </h4>
+
+                <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+                    <div class="mb-3">
+                        <input formControlName="name" type="text"
+                            class="form-control"
+                            placeholder="User Name">
+                    </div>
+                    @if(registerForm.get('name')?.errors && registerForm.get('name')?.touched){
+                        <p class="text-danger">*Invalid Username</p>
+                    }
+
+                    <div class="mb-3">
+                        <input formControlName="email" type="email"
+                            class="form-control"
+                            placeholder="Email">
+                    </div>
+                    @if(registerForm.get('email')?.errors && registerForm.get('email')?.touched){
+                        <p class="text-danger">*Invalid Email</p>
+                    }
+
+                    <div class="mb-3">
+                        <input formControlName="password" type="password"
+                            class="form-control"
+                            placeholder="Password">
+                    </div>
+                    @if(registerForm.get('password')?.errors && registerForm.get('password')?.touched){
+                        <p class="text-danger">*Invalid Password</p>
+                    }
+
+                    <div class="d-grid mt-4">
+                        <button type="submit"
+                            class="btn btn-success">
+                            Register
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6 col-md-6">
+
+            <div class="ps-lg-5 mt-4 mt-lg-0">
+
+                <h2 class="fw-bold">
+                    Create New<br>
+                    Account
+                </h2>
+
+                <p class="mb-4">
+                    What you will get?
+                </p>
+
+                <ul class="small">
+                    <li>Different Recipes</li>
+                    <li>Easy Way to make recipe</li>
+                    <li>Save Your Favorite Recipe</li>
+                    <li>Download Your Recipe</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

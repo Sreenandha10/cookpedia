@@ -1,0 +1,81 @@
+<app-header></app-header>
+<section class="container bg-success">
+    <div class="row" style="height:450px;">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-4 d-flex align-items-center justify-content-center">
+            <h1 class="text-light">The <span class="text-warning">Easiest</span> Way <br> To MakeYour <br> <span
+                    class="text-warning"> Favourite</span> Meal <br> </h1>
+        </div>
+        <div class="col-lg-6 d-flex align-items-center justify-content-center">
+            <img class="land-img" src="https://i.postimg.cc/3ryQRpmN/salad-removebg-preview.png" alt="" width="350">
+        </div>
+
+
+    </div>
+</section>
+
+<section class="container my-5">
+    <h1>Popular Recipes Of The Week</h1>
+    <p>Our most popular recipes of the week</p>
+    <div class="row">
+        @for(recipe of allRecipes();track $index){
+        <div class="col-lg-3">
+            <!-- card -->
+            <div class="card p-2" style="width: 18rem;">
+                <img [src]="recipe.image" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title text-center">{{recipe.name}} </h5>
+                </div>
+            </div>
+        </div>
+        }
+
+    </div>
+
+
+</section>
+
+<section class="container my-5"
+    style="background-image:url('https://img.magnific.com/premium-photo/indian-food-indian-cuisine-dishes-copy-space_102375-2966.jpg?semt=ais_hybrid&w=740&q=80'); height:400px; background-size: cover; background-position:center;">
+    <div class="row" style="height: 400px;">
+        <div class="col-lg-6">
+
+        </div>
+        <div class="col-lg-6 d-flex align-items-center justify-content-center">
+            <div class="bg-light rounded w-75 px-5 py-3">
+                <h3>50+ Recipes That Very <br> Quick And Fast</h3>
+                <p>Find the perfect food ideas to start your <br> the quick and easiest way.</p>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <h1 class="text-center">Client Testimonials</h1>
+    <p class="text-center text-muted">What people say about Cookpedia</p>
+
+    <div style="width: 100%; overflow-x: auto; margin-top: 40px;">
+        <div class="d-flex gap-3" style="width: max-content;">
+
+            @for(fed of feedbackList(); track $index) {
+                <div class="rounded p-4 shadow"
+                    style="width: 300px; min-height: 170px; background-color: #198754; color: white;">
+
+                    <h4 class="text-warning">{{fed.name}}</h4>
+
+                    <p style="line-height: 1.6; margin-bottom: 0;">
+                        {{fed.feedback}}
+                    </p>
+
+                </div>
+            }
+            @empty {
+                <p class="text-center text-muted">No testimonials available.</p>
+            }
+
+        </div>
+    </div>
+</section>
+<app-footer></app-footer>

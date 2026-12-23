@@ -1,0 +1,40 @@
+<div class="row">
+    <div class="col-lg-2">
+        <app-sidebar></app-sidebar>
+    </div>
+    <div class="col-lg-10">
+        <h1 class="text-center text-danger fw-bold my-3">Recipe List</h1>
+        <div class="d-flex justify-content-between align-items-center">
+            <a routerLink="/admin/add-recipe" class="btn btn-primary">ADD RECIPE</a>
+            <input [(ngModel)]="searchKey" type="text" placeholder="search by name" class="form-control w-25">
+        </div>
+        <table class="table shadow my-3">
+            <thead>
+                <tr>
+                    <th>SL.No</th>
+                    <th>Name</th>
+                    <th>Image</th>
+                    <th>Cuisine</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(rec of allRecipe()|search:searchKey ;track $index;let i=$index){
+                <tr>
+                    <td>{{i+1}}</td>
+                    <td>{{rec.name}}</td>
+                    <td><img [src]="rec.image" alt="" width="70" height="70"></td>
+                    <td>{{rec.cuisine}}</td>
+                    <td>
+                        <a routerLink="/admin/edit-recipe/{{rec._id}}" class="btn text-primary"><i
+                                class="fa-solid fa-edit fa-xl"></i></a>
+                        <button (click)="dltRecipe(rec._id)" class="btn text-danger"><i class="fa-solid fa-trash fa-xl"></i></button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

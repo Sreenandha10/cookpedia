@@ -1,0 +1,49 @@
+
+<section class="container min-vh-100 d-flex flex-column align-items-center justify-content-center">
+
+    <!-- Login Heading -->
+    <div class="text-center mb-2">
+        <h2 class="fw-bold">Login</h2>
+        <p class="small">More than 100+ recipes from around the world</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="card shadow-sm p-4 mt-2"
+        style="width: 100%; max-width: 350px; min-height: 260px;">
+
+        <!-- Cookpedia Title -->
+        <h4 class="text-center fw-bold mb-3">
+            <i class="fa-solid fa-graduation-cap"></i>
+            Cookpedia
+        </h4>
+
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+            <!-- Email -->
+            <div class="mb-2">
+                <input formControlName="email" type="email"
+                    class="form-control"
+                    placeholder="Email">
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <input formControlName="password" type="password"
+                    class="form-control"
+                    placeholder="Password">
+            </div>
+
+            <!-- Login Button -->
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-success">
+                    Login
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+

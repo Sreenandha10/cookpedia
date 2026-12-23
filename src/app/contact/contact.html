@@ -1,0 +1,74 @@
+
+<app-header></app-header>
+<section class="container my-5">
+    <div class="row align-items-center">
+        <!-- Left Side - Contact Details -->
+        <div class="col-lg-6 col-md-6">
+            <div class="pe-lg-4">
+                <h4 class="fw-bold mb-2">Get In Touch</h4>
+                <p class="small mb-3">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad ullam consectetur soluta rem maiores voluptates provident temporibus maxime consequuntur libero, laborum, non doloreque corrupti ratione hic eveniet distinctio sapiente. Distinctio.</p>
+                <!-- Address -->
+                <div class="d-flex align-items-start mb-2">
+                    <div class="rounded-circle bg-success text-white d-flex justify-content-center align-items-center me-3" style="width: 30px; height: 30px; min-width: 30px;">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Address</h6>
+                        <p class="small mb-0">NYC 4567,PO Berlin</p>
+                    </div>
+                </div>
+                <!-- Phone Number -->
+                <div class="d-flex align-items-start mb-2">
+                    <div class="rounded-circle bg-success text-white d-flex justify-content-center align-items-center me-3" style="width: 30px; height: 30px; min-width: 30px;">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Phone Number</h6>
+                        <p class="small mb-0">7834568234</p>
+                    </div>
+                </div>
+                <!-- Email -->
+                <div class="d-flex align-items-start mb-4">
+                    <div class="rounded-circle bg-success text-white d-flex justify-content-center align-items-center me-3" style="width: 30px; height: 30px; min-width: 30px;">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">E Mail</h6>
+                        <p class="small mb-0">xyz@gmail</p>
+                    </div>
+                </div>
+                <hr>
+                <!-- Social Media -->
+                <h6 class="fw-bold mb-3">Follow Us</h6>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white bg-success rounded-circle d-flex justify-content-center align-items-center" style="width: 22px; height: 22px;"><i class="fa-brands fa-facebook-f" style="font-size: 12px;"></i></a>
+                    <a href="#" class="text-white bg-success rounded-circle d-flex justify-content-center align-items-center" style="width: 22px; height: 22px;"><i class="fa-brands fa-instagram" style="font-size: 12px;"></i></a>
+                    <a href="#" class="text-white bg-success rounded-circle d-flex justify-content-center align-items-center" style="width: 22px; height: 22px;"><i class="fa-brands fa-twitter" style="font-size: 12px;"></i></a>
+                    <a href="#" class="text-white bg-success rounded-circle d-flex justify-content-center align-items-center" style="width: 22px; height: 22px;"><i class="fa-brands fa-youtube" style="font-size: 12px;"></i></a>
+                </div>
+            </div>
+        </div>
+        <!-- Right Side - Client Testimony Form -->
+        <div class="col-lg-6 col-md-6 mt-4 mt-md-0">
+            <div class="card shadow-sm p-4" style="border-radius: 5px;">
+                <h4 class="text-center fw-bold mb-3">Client Testimony</h4>
+                <form [formGroup]="testimonyForm" (ngSubmit)="addTestimony()">
+                    <div class="mb-3">
+                        <input formControlName="name" type="text" class="form-control" placeholder="name">
+                    </div>
+                    <div class="mb-3">
+                        <input formControlName="email" type="email" class="form-control" placeholder="Email">
+                    </div>
+                    <div class="mb-3">
+                        <textarea formControlName="feedback" class="form-control" rows="3" placeholder="Message"></textarea>
+                    </div>
+                    <p class="text-center small mb-4">By submitting, You agree the terms and condition of our website, We may use your details in our site</p>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<app-footer></app-footer>

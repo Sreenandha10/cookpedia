@@ -1,0 +1,32 @@
+<p>download-list works!</p>
+<div class="row">
+    <div class="col-lg-2">
+        <app-sidebar></app-sidebar>
+    </div>
+    <div class="col-lg-10">
+        <h1 class="text-danger my-3">Recipe Download List</h1>
+        <table class="table table-bordered ">
+            <thead>
+                <tr>
+                    <th>SL.No</th>
+                    <th>Name</th>
+                    <th>Cuisine</th>
+                    <th>Count</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @for(item of downloads();track $index;let i=$index){
+                <tr>
+                    <td>{{i+1}}</td>
+                    <td>{{item.name}}</td>
+                    <td>{{item.cuisine}}</td>
+                    <td>{{item.count}}</td>
+                </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+</div>

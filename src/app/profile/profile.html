@@ -1,0 +1,52 @@
+<app-header></app-header>
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <h2 class="text-danger mt-3">Downloaded Recipes</h2>
+
+            <div class="row mt-4">
+
+                @if(downloadList().length>0){
+                @for(item of downloadList(); track $index){
+                <div class="col-lg-3 ">
+                    <div class="card p-2">
+
+                        <img [src]="item.image" class="card-img-top" alt="Margherita Pizza"
+                            style="height: 200px; object-fit: cover;">
+
+                        <div class="card-body p-1">
+                            <h5 class="card-title fw-bold">
+                                {{item.name}}
+                            </h5>
+
+                        </div>
+
+                    </div>
+                </div>
+                }
+                }
+                @else{
+                <p class="text-danger fw-bold my-5">No Recipe Downloaded Yet!</p>
+                }
+
+
+            </div>
+
+        </div>
+        <div class="col-lg-4 p-5 text-center">
+            <div class="card shadow rounded p-3">
+                <div class="text-center bg-warning text-danger">
+                    <h3>My Profile</h3>
+                </div>
+                <div class="mt-4">
+                    <img [src]="profilePic()"
+                        alt="" height="100" width="100" style="border-radius: '50%';">
+                        <input type="file" (change)="getFile($event)">
+                </div>
+                <button (click)="updateProfile()" class=" btn btn-success mt-5 w-full rounded">Update</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,7 @@
+.land-img{
+    transition: 3s;
+}
+
+.land-img:hover{
+transform: rotate(360deg);
+}

@@ -1,0 +1,47 @@
+<div class="row">
+    <div class="col-lg-2">
+        <app-sidebar></app-sidebar>
+    </div>
+    <div class="col-lg-10">
+        <h1>Client Feedbacks</h1>
+        <table class="table my-5">
+            <thead>
+                <tr>
+                    <th>SL.No</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Feedback</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(fed of feedBackList();track $index; let i=$index){
+                <tr>
+                    <td>{{i+1}}</td>
+                    <td>{{fed.name}}</td>
+                    <td>{{fed.email}}</td>
+                    <td>{{fed.feedback}}</td>
+                    <td>
+                        @if(fed.status=='Pending'){
+                        <button (click)="updateFeed(fed._id,'Approved')" class="btn btn-success"><i
+                                class="fa-solid fa-check"></i></button>
+                        <button (click)="updateFeed(fed._id,'Rejected')" class="btn btn-danger ms-2"><i class="fa-solid fa-xmark"></i></button>
+                        }
+                        @else if(fed.status=='Approved'){
+                            <button class="btn btn-success">Approved</button>
+                        
+                        }
+                        @else if(fed.status=='Rejected'){
+                            <button class="btn btn-danger">Rejected</button>
+                        
+                        }
+                        
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
