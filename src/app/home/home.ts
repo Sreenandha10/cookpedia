@@ -16,6 +16,7 @@ export class Home {
 
   ngOnInit() {
     this.getRecipe()
+    this.getFeedback();
   }
 
   getRecipe() {

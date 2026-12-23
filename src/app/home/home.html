@@ -53,29 +53,17 @@
 </section>
 
 <section class="container my-5">
-    <h1 class="text-center">Client Testimonials</h1>
-    <p class="text-center text-muted">What people say about Cookpedia</p>
-
-    <div style="width: 100%; overflow-x: auto; margin-top: 40px;">
-        <div class="d-flex gap-3" style="width: max-content;">
-
-            @for(fed of feedbackList(); track $index) {
-                <div class="rounded p-4 shadow"
-                    style="width: 300px; min-height: 170px; background-color: #198754; color: white;">
-
-                    <h4 class="text-warning">{{fed.name}}</h4>
-
-                    <p style="line-height: 1.6; margin-bottom: 0;">
-                        {{fed.feedback}}
-                    </p>
-
-                </div>
-            }
-            @empty {
-                <p class="text-center text-muted">No testimonials available.</p>
+    <h1 class="text-center">Client Testimonals</h1>
+    <marquee>
+        <div class="d-flex my-5">
+            @for(fed of feedbackList();track $index){
+            <div class="rounded border p-3 bg-secondary me-2 w-100 text-wrap">
+                <h3>{{fed.name}}</h3>
+                <p>{{fed.feedback}}</p>
+            </div>
             }
 
         </div>
-    </div>
+    </marquee>
 </section>
 <app-footer></app-footer>

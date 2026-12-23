@@ -1,9 +1,15 @@
+
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Header } from '../header/header';
+import { Footer } from '../footer/footer';
 
 @Component({
-  imports: [],
   selector: 'app-about',
-  styleUrl: './about.css',
+  imports: [RouterLink, Header, Footer],
   templateUrl: './about.html',
+  styleUrl: './about.css'
 })
-export class About {}
+export class About {
+
+}
