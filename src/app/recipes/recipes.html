@@ -43,39 +43,38 @@
             <div class="d-flex justify-content-between align-items-center">
                 <h3>All Recipes</h3>
 
-                <input [(ngModel)]="searchKey" type="text" placeholder="search by recipe name"
+                <input [(ngModel)]="searchKey" (ngModelChange)="p=1" type="text" placeholder="search by recipe name"
                     class="form-control w-50">
             </div>
 
             <!-- Recipe Card -->
+
             <div class="row mt-4">
 
-                @if(allRecipes().length>0){
-                @for(recipe of allRecipes()|search:searchKey |paginate:{itemsPerPage:8,currentPage:p};track $index){
+                @for(recipe of allRecipes() | search:searchKey | paginate:{itemsPerPage:8,currentPage:p}; track
+                recipe._id) {
+
                 <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                     <div class="card p-2 mb-2" style="height: 19rem; width: 15rem;">
 
-                        <img (click)="viewRecipe(recipe._id)" [src]="recipe.image" class="card-img-top"
-                            alt="Margherita Pizza" style="object-fit: cover;">
+                        <img (click)="viewRecipe(recipe._id)" [src]="recipe.image" class="card-img-top" alt="Recipe"
+                            style="object-fit: cover;">
 
                         <div class="card-body p-1">
-                            <h5 class="card-title fw-bold">
-                                {{recipe.name}}
-                            </h5>
-
+                            <h5 class="card-title fw-bold">{{recipe.name}}</h5>
                         </div>
 
                     </div>
                 </div>
-                }}
-                @else {
-                <p class="text-center text-danger ">No Recipe Found</p>
+
                 }
+                @empty {
+                <p class="text-center text-danger">No Recipe Found</p>
+                }
+
                 <div class="text-center my-5">
                     <pagination-controls (pageChange)="p=$event"></pagination-controls>
                 </div>
-
-
 
             </div>
 
